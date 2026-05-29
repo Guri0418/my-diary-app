@@ -1,0 +1,35 @@
+doctype html
+html(lang="ja")
+  head
+    meta(charset="UTF-8")
+    meta(name="viewport" content="width=device-width, initial-scale=1.0")
+    title 今日の目標
+    link(rel="stylesheet" href="/style.css")
+  body
+    div.container
+      h1 今日の目標
+      div.user-info ユーザー名: #{username} さんの作業部屋
+      
+      div(style="margin-bottom: 20px; text-align: right;")
+        a.diary-link(href=recordId ? `/diary?recordId=${recordId}` : "/diary") 過去の日記・振り返りを見る ➔
+
+      p 小さな目標を3つ決めて、集中タイムを始めよう！
+      
+      form(method="post" action="/start")
+        div.form-group
+          label(for="goal1") 目標 1
+          input(type="text" id="goal1" name="goal1" goal1 placeholder="例: レポートを1ページ書く")
+        
+        div.form-group
+          label(for="goal2") 目標 2
+          input(type="text" id="goal2" name="goal2" goal2 placeholder="例: 講義動画を1本見る")
+        
+        div.form-group
+          label(for="goal3") 目標 3
+          input(type="text" id="goal3" name="goal3" goal3 placeholder="例: 机の上を片付ける")
+        
+        button.btn-danger(type="submit") タイマー画面へ進む ➔
+
+
+      div.nav-links
+        a.logout-link(href="/") 🚪 部屋を出る（ログアウト）

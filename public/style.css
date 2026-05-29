@@ -1,0 +1,354 @@
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  background-color: #fcfaf6;
+  color: #444444;
+  margin: 0;
+  padding: 40px 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transition: background-color 0.5s;
+}
+
+.container {
+  background: #ffffff;
+  padding: 35px;
+  border-radius: 4px;
+  border: 1px solid #e6e2da;
+  max-width: 500px;
+  width: 100%;
+  text-align: center;
+  box-sizing: border-box;
+}
+
+h1 {
+  color: #333333;
+  font-size: 1.5rem;
+  font-weight: 500;
+  margin-bottom: 20px;
+  letter-spacing: 0.05em;
+}
+
+p {
+  color: #7a756d;
+  font-size: 0.85rem;
+  line-height: 1.6;
+  margin-bottom: 25px;
+}
+
+.form-group {
+  text-align: left;
+  margin-bottom: 18px;
+}
+
+label {
+  display: block;
+  font-weight: bold;
+  margin-bottom: 6px;
+  color: #555555;
+  font-size: 0.85rem;
+}
+
+input[type="text"], input[type="password"]{
+  width: 100%;
+  padding: 11px;
+  border: 1px solid #dcd6cd;
+  border-radius: 4px;
+  box-sizing: border-box;
+  font-size: 0.95rem;
+  background-color: #faf9f6;
+  color: #333333;
+  transition: all 0.3s;
+}
+
+input[type="text"]:focus, input[type="password"]:focus {
+  border-color: #7a756d;
+  background-color: #ffffff;
+  outline: none;
+}
+
+/* ボタンの共通設定 */
+.btn, button {
+  color: #ffffff;
+  border: none;
+  padding: 14px 20px;
+  font-size: 1rem;
+  font-weight: bold;
+  border-radius: 4px;
+  cursor: pointer;
+  width: 100%;
+  box-sizing: border-box;
+  letter-spacing: 0.05em;
+  transition: background 0.3s;
+  display: inline-block;
+  text-decoration: none;
+  margin: 5px 0;
+}
+
+/* ボタンの色分け */
+
+#startBtn { background-color: #8a7055; }
+#startBtn:hover { background-color: #725d47; }
+
+.btn-primary, button[type="submit"] { background-color: #796f64; }
+.btn-primary:hover, button[type="submit"]:hover { background-color: #635a51; }
+
+.btn-danger { background-color: #cd5c5c; }
+.btn-danger:hover { background-color: #b24343; }
+
+.btn-secondary {
+  background-color: #ffffff;
+  color: #796f64;
+  border: 1px solid #dcd6cd;
+  font-weight: normal;
+}
+.btn-secondary:hover {
+  background-color: #faf9f6;
+  color: #333333;
+  border-color: #a19a90;
+}
+
+/* ログイン画面のエラーメッセージ用*/
+#errorMessage {
+  display: none;
+  background-color: #fde8e8;
+  color: #e53e3e;
+  padding: 12px;
+  border-radius: 4px;
+  font-size: 0.85rem;
+  margin-bottom: 18px;
+  text-align: left;
+  border: 1px solid #f8b4b4;
+  font-weight: bold;
+}
+
+
+/* パスワード表示切り替え用 */
+.password-toggle-container {
+  margin-top: 10px;
+  text-align: right;
+  display: inline-flex;
+  flex-direction: row-reverse; 
+  align-items: center;
+  float: right; 
+}
+
+.password-toggle-container label {
+  font-size: 0.8rem;
+  color: #8a8276;
+  cursor: pointer;
+  font-weight: normal;
+  margin-left: 5px;
+}
+
+.password-toggle-container input[type="checkbox"] {
+  cursor: pointer;
+  margin: 0; 
+}
+
+
+/* タイマー画面用 */
+.status-badge {
+  display: inline-block;
+  padding: 6px 18px;
+  border-radius: 4px;
+  font-weight: bold;
+  font-size: 0.85rem;
+  margin-bottom: 15px;
+  color: #ffffff;
+  background-color: #bc6c25;
+  transition: background-color 0.5s;
+}
+.timer-display {
+  font-size: 5rem;
+  font-weight: 200;
+  color: #bc6c25;
+  margin: 15px 0;
+  font-variant-numeric: tabular-nums;
+  transition: color 0.5s;
+  letter-spacing: -0.02em;
+}
+.goal-list {
+  background: #faf9f6;
+  padding: 20px;
+  border-radius: 4px;
+  border: 1px solid #e6e2da;
+  text-align: left;
+  margin-bottom: 25px;
+}
+.goal-list h2 {
+  font-size: 1rem;
+  color: #444444;
+  margin-top: 0;
+  margin-bottom: 12px;
+  border-bottom: 1px solid #e6e2da;
+  padding-bottom: 6px;
+  font-weight: 500;
+}
+ol { margin: 0; padding-left: 20px; color: #666666; font-size: 0.95rem; line-height: 1.7; }
+
+/* 日記画面用 */
+textarea {
+  width: 100%;
+  height: 140px;
+  padding: 15px;
+  border: 1px solid #dcd6cd;
+  border-radius: 4px;
+  box-sizing: border-box;
+  font-size: 0.95rem;
+  margin-bottom: 15px;
+  resize: vertical;
+  background-color: #faf9f6;
+  color: #333333;
+  line-height: 1.6;
+  transition: all 0.3s;
+}
+textarea:focus { border-color: #7a756d; background-color: #ffffff; outline: none; }
+.notice-text { color: #8a8276; font-size: 0.8rem; line-height: 1.5; margin-bottom: 15px; text-align: left; background: #f2eee7; padding: 10px; border-radius: 4px; }
+
+
+
+/* 目標設定画面 (goal.pug) 用 */
+.user-info {
+  font-size: 0.8rem;
+  color: #8a8276;
+  margin-bottom: 25px;
+  background: #f2eee7;
+  padding: 4px 12px;
+  border-radius: 20px;
+  display: inline-block;
+}
+.nav-links {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 25px;
+  font-size: 0.85rem;
+  border-top: 1px dashed #e6e2da;
+  padding-top: 15px;
+}
+.diary-link {
+  color: #796f64;
+  text-decoration: none;
+  font-weight: bold;
+}
+.diary-link:hover {
+  text-decoration: underline;
+}
+.logout-link {
+  color: #a19a90;
+  text-decoration: none;
+}
+.logout-link:hover {
+  color: #333333;
+}
+
+/* タイマー画面 (pomodoro.pug) 用 */
+.nav-area {
+  max-width: 500px;
+  width: 100%;
+  text-align: center;
+  margin-top: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* 日記画面 (diary.pug) 用 */
+.goal-reference {
+  background: #faf9f6;
+  border-left: 3px solid #796f64;
+  padding: 15px;
+  text-align: left;
+  margin-bottom: 24px;
+  border-top: 1px solid #e6e2da;
+  border-right: 1px solid #e6e2da;
+  border-bottom: 1px solid #e6e2da;
+}
+.goal-reference h2 {
+  font-size: 0.85rem;
+  margin: 0 0 8px 0;
+  color: #555555;
+  letter-spacing: 0.05em;
+}
+.back-link {
+  display: inline-block;
+  margin-top: 20px;
+  color: #8a8276;
+  text-decoration: none;
+  font-size: 0.9rem;
+}
+.back-link:hover {
+  text-decoration: underline;
+  color: #333333;
+}
+.history-card {
+  background: #ffffff;
+  padding: 30px;
+  border-radius: 4px;
+  border: 1px solid #e6e2da;
+  max-width: 500px;
+  width: 100%;
+  text-align: left;
+  box-sizing: border-box;
+}
+.history-card h2 {
+  font-size: 1.2rem;
+  font-weight: 500;
+  color: #333333;
+  margin-top: 0;
+  margin-bottom: 15px;
+  letter-spacing: 0.05em;
+}
+.history-item {
+  border-bottom: 1px dashed #e6e2da;
+  padding: 15px 0;
+}
+.history-item:last-child {
+  border-bottom: none;
+}
+.history-date {
+  color: #8a8276;
+  font-size: 0.8rem;
+  font-weight: bold;
+  margin-bottom: 6px;
+}
+
+
+@media (max-width: 480px) {
+  
+  body {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+    padding: 12px !important;
+    box-sizing: border-box;
+    background-color: #f7f5f0;
+  }
+
+  .login-container,
+  form, 
+  div.password-toggle-container,
+  div {
+    width: 100% !important;
+    max-width: 360px;
+    padding: 16px !important;
+    box-sizing: border-box;
+    border-radius: 8px;
+  }
+
+  button[type="submit"],
+  button {
+    width: 100% !important;
+    padding: 14px;
+    font-size: 1rem;
+  }
+
+  div.walk-log,
+  p { 
+    word-break: break-all; 
+    line-height: 1.5;      
+  }
+}

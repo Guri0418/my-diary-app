@@ -1,0 +1,43 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Looking for ways to speed up your queries, or scale easily with your serverless or edge functions?
+// Try Prisma Accelerate: https://pris.ly/cli/accelerate-init
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// ユーザーを管理するテーブル
+model User {
+  id        Int      @id @default(autoincrement())
+  username     String   @unique @db.VarChar(255)
+  passwordHash String   @db.VarChar(255)
+  createdAt    DateTime @default(now())
+  
+  // ユーザーに紐づく、過去の「記録（目標＋日記）」の一覧
+  records   Record[]
+}
+
+// 1日ごとの記録（目標＋日記）を管理するテーブル
+model Record {
+  id        Int      @id @default(autoincrement())
+  createdAt DateTime @default(now())
+  
+  // 今日立てた目標
+  goal1     String
+  goal2     String
+  goal3     String
+  
+  // 今日書いた日記
+  diaryContent String? 
+  
+  // どのユーザーの記録なのかを紐づけるための設定
+  userId    Int
+  user      User     @relation(fields: [userId], references: [id])
+}

@@ -1,0 +1,81 @@
+doctype html
+html(lang="ja")
+  head
+    meta(charset="UTF-8")
+    meta(name="viewport" content="width=device-width, initial-scale=1.0")
+    title ポモドーロタイマー
+    link(rel="stylesheet" href="/style.css")
+  body
+    div.container
+      div.status-badge#statusBadge 集中タイム
+      h1 ポモドーロタイマー
+      
+      div.goal-list#goalListBlock
+        h2 今回の目標
+        ol
+          li #{goal1}
+          li #{goal2}
+          li #{goal3}
+      
+      div.timer-display#timer 25:00
+      
+      div
+        button.btn#startBtn(type="button") スタート
+
+    div.nav-area
+      a.btn.btn-primary(href=`/diary?recordId=${recordId}`) 今日の振り返り・日記を書く ➔
+      a.btn.btn-secondary(href="/goal") 新しく目標を設定し直す
+
+    script.
+      const timerDisplay = document.getElementById('timer');
+      const startBtn = document.getElementById('startBtn');
+      const statusBadge = document.getElementById('statusBadge');
+      
+      const FOCUS_TIME = 10; 
+      const BREAK_TIME = 5;  
+      
+      let timeLeft = FOCUS_TIME;
+      let timerId = null;
+      let isBreakMode = false;
+
+      startBtn.addEventListener('click', () => {
+        if (timerId !== null) return;
+        startBtn.style.display = 'none';
+
+        timerId = setInterval(() => {
+          timeLeft--;
+          const m = Math.floor(timeLeft / 60).toString().padStart(2, '0');
+          const s = (timeLeft % 60).toString().padStart(2, '0');
+          timerDisplay.textContent = `${m}:${s}`;
+          
+          if (timeLeft <= 0) {
+            clearInterval(timerId);
+            timerId = null;
+            
+            if (!isBreakMode) {
+              alert("お疲れ様です！25分集中できました。5分間の休憩に入りましょう！");
+              isBreakMode = true;
+              timeLeft = BREAK_TIME;
+              
+              statusBadge.textContent = "☕ 休憩タイム";
+              statusBadge.style.backgroundColor = "#606c38";
+              timerDisplay.style.color = "#606c38";
+              document.body.style.backgroundColor = "#f0f3ec";
+              startBtn.click();
+            } else {
+              alert("休憩時間が終了しました！");
+              isBreakMode = false;
+              timeLeft = FOCUS_TIME;
+              
+              statusBadge.textContent = "🎯 集中タイム";
+              statusBadge.style.backgroundColor = "#bc6c25";
+              timerDisplay.style.color = "#bc6c25";
+              document.body.style.backgroundColor = "#fcfaf6";
+              
+              timerDisplay.textContent = "25:00";
+              startBtn.style.display = 'inline-block';
+              startBtn.textContent = 'もう一回やる！';
+            }
+          }
+        }, 1000);
+      });

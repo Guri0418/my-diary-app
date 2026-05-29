@@ -1,0 +1,45 @@
+doctype html
+html(lang="ja")
+  head
+    meta(charset="UTF-8")
+    meta(name="viewport" content="width=device-width, initial-scale=1.0")
+    title ログイン - 私の作業部屋
+    // CSSファイルを読み込む
+    link(rel="stylesheet" href="/style.css") 
+  body
+    div.container(style="max-width: 400px;")
+      h1 🔑 秘密の合言葉でログイン
+      p ここはあなただけの秘密の作業部屋です。</br>
+      div#errorMessage
+        | ❌ パスワードが間違っているか、ユーザー名が既に使われています。
+
+      form(method="post" action="/login")
+        div.form-group
+          label(for="username") ユーザー名
+          input(type="text" id="username" name="username" placeholder="例: tarou-777" required)
+        
+        div.form-group
+          label(for="password") パスワード
+          input(type="password" id="password" name="password" placeholder="••••••••" required)
+
+          div.password-toggle-container
+            label パスワードを表示する
+            input(type="checkbox" id="togglePassword") 
+
+        button(type="submit") 部屋に入る ➔
+
+        script.
+          // エラー表示
+          const urlParams = new URLSearchParams(window.location.search);
+          if (urlParams.get('error') === 'wrong') {
+            document.getElementById('errorMessage').style.display = 'block';
+          }
+          // パスワードの表示切替
+          document.getElementById('togglePassword').addEventListener('change', function() {
+            const passwordInput = document.getElementById('password');
+            if (this.checked) {
+              passwordInput.type = 'text';
+            } else {
+              passwordInput.type = 'password';
+            }
+          });
